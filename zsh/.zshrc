@@ -184,6 +184,9 @@ alias zeload="exec zsh"
 alias ff="fastfetch"
 alias vim="nvim"
 alias vi="nvim"
+alias nix='noglob nix'
+alias rebuild="sudo darwin-rebuild switch --flake ~/.dotfiles"
+alias rollback="sudo darwin-rebuild --rollback"
 
 # Theme/font switchers. Tab-complete via .config/zsh/completions.
 alias set-theme="set-theme.sh"
@@ -193,11 +196,11 @@ alias set-look="set-look.sh"
 
 command -v bat >/dev/null && alias cat="bat"
 if command -v eza >/dev/null; then
-  alias ls="eza --icons"
-  alias ll="eza --icons -l"
-  alias la="eza --icons -la"
-  alias lt="eza --icons --tree --level=2"
-  alias tree="eza --icons --tree"
+  alias ls="eza --icons=auto"
+  alias ll="eza --icons=auto -l"
+  alias la="eza --icons=auto -la"
+  alias lt="eza --icons=auto --tree --level=2"
+  alias tree="eza --icons=auto --tree"
 fi
 
 # VS Code: open a git repo in the profile that matches the SSH key git uses for
