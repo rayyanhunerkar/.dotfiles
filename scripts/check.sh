@@ -106,6 +106,8 @@ mkdir -p "$GEN/.config/nvim"
 cp -R scripts "$GEN/"
 cp -R .config/kitty .config/oh-my-posh .config/git .config/zsh .config/zellij "$GEN/.config/"
 cp -R .config/nvim/themes "$GEN/.config/nvim/"
+# generators only write, so start empty: a leftover file then shows up as "Only in"
+for d in "${GENERATED[@]}"; do rm -rf "${GEN:?}/$d"; done
 for g in gen-theme-extras gen-nvim-themes gen-zed-themes gen-omp-shapes; do
   python3 "$GEN/scripts/$g.py" >/dev/null || fail "$g.py"
 done

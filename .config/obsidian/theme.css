@@ -1,0 +1,166 @@
+/*
+ * Dotfiles — Obsidian theme that follows `set-theme`.
+ *
+ * This file is the template. scripts/set-obsidian-theme.py prepends a `body`
+ * block of palette variables (--dt-bg, --dt-fg, ... and --dt-*-rgb triples)
+ * from .config/oh-my-posh/palettes/<theme>.json, and writes the result to
+ * <vault>/.obsidian/themes/Dotfiles/theme.css in every vault that has that
+ * folder. Obsidian reloads the theme when the file changes.
+ *
+ * Shades between the palette entries come from color-mix(), so a palette
+ * needs only its ten named colors.
+ */
+
+body {
+  --dt-bg-05: color-mix(in srgb, var(--dt-bg) 96%, var(--dt-fg));
+  --dt-bg-1: color-mix(in srgb, var(--dt-bg) 93%, var(--dt-fg));
+  --dt-bg-2: color-mix(in srgb, var(--dt-bg) 89%, var(--dt-fg));
+  --dt-muted: color-mix(in srgb, var(--dt-fg) 80%, var(--dt-bg));
+  --dt-accent-2: color-mix(in srgb, var(--dt-accent) 75%, var(--dt-fg));
+
+  --font-monospace-theme: "BlexMono Nerd Font Mono", "BlexMono Nerd Font", "IBM Plex Mono", ui-monospace, monospace;
+  --font-interface-theme: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text-theme: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.theme-dark {
+  --color-base-00: var(--dt-bg);
+  --color-base-05: var(--dt-bg-05);
+  --color-base-10: var(--dt-bg-05);
+  --color-base-20: var(--dt-bg-1);
+  --color-base-25: var(--dt-bg-2);
+  --color-base-30: var(--dt-line);
+  --color-base-35: color-mix(in srgb, var(--dt-line) 85%, var(--dt-fg));
+  --color-base-40: color-mix(in srgb, var(--dt-line) 70%, var(--dt-fg));
+  --color-base-50: var(--dt-dim);
+  --color-base-60: color-mix(in srgb, var(--dt-dim) 70%, var(--dt-fg));
+  --color-base-70: var(--dt-muted);
+  --color-base-100: var(--dt-fg);
+
+  --color-red: var(--dt-bad);
+  --color-orange: var(--dt-warn);
+  --color-yellow: color-mix(in srgb, var(--dt-warn) 75%, var(--dt-fg));
+  --color-green: var(--dt-good);
+  --color-cyan: var(--dt-alt);
+  --color-blue: var(--dt-accent);
+  --color-purple: var(--dt-extra);
+  --color-pink: color-mix(in srgb, var(--dt-bad) 75%, var(--dt-fg));
+
+  --background-primary: var(--dt-bg);
+  --background-primary-alt: var(--dt-bg-1);
+  --background-secondary: var(--dt-bg-05);
+  --background-secondary-alt: var(--dt-bg-1);
+  --background-modifier-border: var(--dt-line);
+  --background-modifier-border-hover: color-mix(in srgb, var(--dt-line) 80%, var(--dt-fg));
+  --background-modifier-hover: rgba(var(--dt-accent-rgb), 0.08);
+  --background-modifier-active-hover: rgba(var(--dt-accent-rgb), 0.14);
+
+  --text-normal: var(--dt-fg);
+  --text-muted: var(--dt-muted);
+  --text-faint: var(--dt-dim);
+  --text-accent: var(--dt-accent);
+  --text-accent-hover: var(--dt-alt);
+  --text-on-accent: var(--dt-bg);
+  --text-selection: rgba(var(--dt-accent-rgb), 0.28);
+  --text-highlight-bg: rgba(var(--dt-warn-rgb), 0.25);
+
+  --interactive-accent: var(--dt-accent);
+  --interactive-accent-hover: var(--dt-accent-2);
+
+  --h1-color: var(--dt-fg);
+  --h2-color: var(--dt-accent);
+  --h3-color: var(--dt-alt);
+  --h4-color: var(--dt-extra);
+  --h5-color: var(--dt-good);
+  --h6-color: var(--dt-dim);
+
+  --link-color: var(--dt-accent);
+  --link-color-hover: var(--dt-alt);
+  --link-external-color: var(--dt-alt);
+  --link-unresolved-color: var(--dt-dim);
+  --tag-color: var(--dt-extra);
+  --tag-background: rgba(var(--dt-extra-rgb), 0.12);
+  --tag-color-hover: var(--dt-extra);
+  --tag-background-hover: rgba(var(--dt-extra-rgb), 0.2);
+
+  --bold-color: var(--dt-fg);
+  --italic-color: var(--dt-muted);
+  --blockquote-border-color: var(--dt-accent);
+  --hr-color: var(--dt-line);
+  --checkbox-color: var(--dt-good);
+  --checkbox-border-color: var(--dt-dim);
+  --list-marker-color: var(--dt-dim);
+
+  --code-background: var(--dt-bg-1);
+  --code-normal: var(--dt-fg);
+  --code-comment: var(--dt-dim);
+  --code-keyword: var(--dt-extra);
+  --code-function: var(--dt-accent);
+  --code-string: var(--dt-good);
+  --code-value: var(--dt-warn);
+  --code-property: var(--dt-alt);
+  --code-tag: var(--dt-bad);
+  --code-operator: var(--dt-muted);
+  --code-punctuation: var(--dt-dim);
+  --code-important: var(--dt-warn);
+
+  --caret-color: var(--dt-accent);
+  --graph-node: var(--dt-muted);
+  --graph-node-focused: var(--dt-accent);
+  --graph-node-tag: var(--dt-extra);
+  --graph-node-attachment: var(--dt-good);
+  --graph-node-unresolved: var(--dt-dim);
+  --graph-line: var(--dt-line);
+}
+
+/* light mode: Obsidian defaults, tinted with the palette accent */
+.theme-light {
+  --interactive-accent: color-mix(in srgb, var(--dt-accent) 70%, black);
+  --text-accent: color-mix(in srgb, var(--dt-accent) 70%, black);
+}
+
+/* code blocks: terminal feel */
+.markdown-rendered pre,
+.cm-s-obsidian div.HyperMD-codeblock-bg {
+  border: 1px solid var(--background-modifier-border);
+}
+.markdown-rendered pre { border-radius: 6px; }
+
+/* inline code */
+.theme-dark .markdown-rendered code:not(pre code),
+.theme-dark .cm-s-obsidian span.cm-inline-code {
+  color: var(--dt-alt);
+}
+
+/* headings: prompt-style marker on h1 */
+.theme-dark .markdown-rendered h1::before,
+.theme-dark .HyperMD-header-1 .cm-header-1::before {
+  content: "◆ ";
+  color: var(--dt-accent);
+  font-size: 0.7em;
+  vertical-align: middle;
+}
+
+/* active tab / file */
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--dt-accent);
+}
+.theme-dark .nav-file-title.is-active {
+  color: var(--dt-accent);
+  background-color: rgba(var(--dt-accent-rgb), 0.12);
+}
+
+/* callouts mapped to palette */
+.theme-dark .callout[data-callout="note"],
+.theme-dark .callout[data-callout="info"] { --callout-color: var(--dt-accent-rgb); }
+.theme-dark .callout[data-callout="tip"],
+.theme-dark .callout[data-callout="success"] { --callout-color: var(--dt-good-rgb); }
+.theme-dark .callout[data-callout="warning"],
+.theme-dark .callout[data-callout="todo"] { --callout-color: var(--dt-warn-rgb); }
+.theme-dark .callout[data-callout="danger"],
+.theme-dark .callout[data-callout="bug"],
+.theme-dark .callout[data-callout="failure"] { --callout-color: var(--dt-bad-rgb); }
+.theme-dark .callout[data-callout="quote"],
+.theme-dark .callout[data-callout="example"] { --callout-color: var(--dt-extra-rgb); }
+.theme-dark .callout[data-callout="question"],
+.theme-dark .callout[data-callout="abstract"] { --callout-color: var(--dt-alt-rgb); }

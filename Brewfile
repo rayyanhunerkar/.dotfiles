@@ -56,6 +56,7 @@ brew "steipete/tap/imsg"             # iMessage CLI
 brew "yakitrak/yakitrak/notesmd-cli" # formerly obsidian-cli
 brew "nats-io/nats-tools/nats"
 brew "bagonyi/formulae/leveldb@1.22"
+brew "pastel"
 
 # ── cloud and infra ───────────────────────────────────────────────────────
 brew "awscli"

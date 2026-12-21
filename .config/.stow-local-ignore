@@ -1,0 +1,19 @@
+# Paths in the .config package that stow must not link into ~/.config.
+# A local ignore file replaces stow's built-in list, so the useful defaults
+# are repeated here. One Perl regex per line; ^/ anchors at the package root.
+
+# --- stow defaults ---
+\.git
+\.gitignore
+\.DS_Store
+.+~
+\#.*\#
+^/README.*
+\.stow-local-ignore
+
+# --- unused tool configs (kept on disk, gitignored; see .gitignore) ---
+^/alacritty
+^/helix
+^/spaceship
+^/wezterm
+^/lvim

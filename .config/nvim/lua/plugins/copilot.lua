@@ -34,8 +34,7 @@ return {
       hgcommit = false,
       svn = false,
       cvs = false,
-      ["."] = false,
-      ["dotenv"] = false,
+      env = false, -- nvim's filetype for .env and .env.*
     },
   },
   config = function(_, opts)

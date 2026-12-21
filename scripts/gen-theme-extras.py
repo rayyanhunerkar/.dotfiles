@@ -4,6 +4,8 @@
 import json
 import os
 
+from kitty_palette import rgb
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(REPO, ".config")
 
@@ -194,6 +196,10 @@ T = {
 }
 
 
+def eza(h):
+    return "38;2;%d;%d;%d" % rgb(h)
+
+
 def zellij_theme(name, p):
     """Component styles, not the 11-color palette: zellij paints the selected tab
     and pane frame from a legacy theme's `green`, so every theme came out green."""
@@ -324,12 +330,12 @@ export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border=rounded \\
 export BAT_THEME="{p["bat"]}"
 
 # di=dir  ln=symlink  ex=executable  *.md etc. Uses eza's own key syntax.
-export EZA_COLORS="di=38;2;{int(p["alt"][1:3], 16)};{int(p["alt"][3:5], 16)};{int(p["alt"][5:7], 16)}\\
-:ln=38;2;{int(p["accent"][1:3], 16)};{int(p["accent"][3:5], 16)};{int(p["accent"][5:7], 16)}\\
-:ex=38;2;{int(p["good"][1:3], 16)};{int(p["good"][3:5], 16)};{int(p["good"][5:7], 16)}\\
-:da=38;2;{int(p["dim"][1:3], 16)};{int(p["dim"][3:5], 16)};{int(p["dim"][5:7], 16)}\\
-:uu=38;2;{int(p["dim"][1:3], 16)};{int(p["dim"][3:5], 16)};{int(p["dim"][5:7], 16)}\\
-:gu=38;2;{int(p["dim"][1:3], 16)};{int(p["dim"][3:5], 16)};{int(p["dim"][5:7], 16)}"
+export EZA_COLORS="di={eza(p["alt"])}\\
+:ln={eza(p["accent"])}\\
+:ex={eza(p["good"])}\\
+:da={eza(p["dim"])}\\
+:uu={eza(p["dim"])}\\
+:gu={eza(p["dim"])}"
 """)
     print(f"  {name}")
 print("done")

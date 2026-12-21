@@ -38,7 +38,7 @@ The nvim and Zed generators share their kitty-to-editor color derivation in `scr
 
 So a new theme takes the four handwritten files, an entry in `T`, all three theme generators, then a font pairing in `scripts/set-look.sh`. Shapes colour only through palette roles (`p:accent`, `p:warn`, ...) so every shape works with every theme; `set-prompt.sh` merges shape and palette with `jq`.
 
-- `set-theme.sh`, `set-prompt.sh`, `set-font.sh` and `set-look.sh` change the user's live kitty, zellij, tmux and nvim sessions. zellij is the daily driver; it polls `themes/` and recolors running sessions by itself. Run them only when asked; prove a change with the generators and `git diff` instead.
+- `set-theme.sh`, `set-prompt.sh`, `set-font.sh` and `set-look.sh` change the user's live kitty, zellij, tmux and nvim sessions. tmux is the daily driver (kitty launches it); `set-theme` re-sources its config. zellij polls `themes/` and recolors running sessions by itself. Run them only when asked; prove a change with the generators and `git diff` instead.
 - `set-theme` and friends are interactive aliases; scripts call the `.sh` names, which `.zshrc` puts on PATH.
 
 ## Shell

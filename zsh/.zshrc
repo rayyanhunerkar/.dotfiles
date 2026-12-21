@@ -200,6 +200,49 @@ if command -v eza >/dev/null; then
   alias tree="eza --icons --tree"
 fi
 
+# VS Code: open a git repo in the profile that matches the SSH key git uses for
+# it. The key is the IdentityFile of the remote's ~/.ssh/config host alias
+# (git@github.com-<alias>:...), else the -i key in core.sshCommand, which
+# .gitconfig and .gitconfig-work set per identity. VS Code remembers the
+# folder->profile link, so later opens from its Recent list follow it too.
+# Non-git paths, unknown keys and explicit --profile calls pass straight through.
+typeset -gA VSCODE_PROFILE_BY_KEY=(
+  rayyanhunerkargit personal
+  id_ed25519        work
+)
+code() {
+  local arg target dir url host resolved key profile
+  for arg in "$@"; do
+    [[ $arg == --profile* ]] && { command code "$@"; return }
+    [[ -z $target && $arg != -* && -e $arg ]] && target=$arg
+  done
+  [[ -z $target ]] && { command code "$@"; return }
+  [[ -d $target ]] && dir=$target || dir=${target:h}
+
+  if git -C "$dir" rev-parse --git-dir &>/dev/null; then
+    url=$(git -C "$dir" remote get-url origin 2>/dev/null)
+    # scp-style SSH remote: git@HOST:owner/repo. An alias resolves to another hostname.
+    if [[ $url == *@*:* && $url != *://* ]]; then
+      host=${${url#*@}%%:*}
+      resolved=$(ssh -G "$host" 2>/dev/null)
+      if [[ $(awk '$1=="hostname"{print $2}' <<<"$resolved") != "$host" ]]; then
+        key=$(awk '$1=="identityfile"{print $2; exit}' <<<"$resolved")
+      fi
+    fi
+    if [[ -z $key ]]; then
+      key=$(git -C "$dir" config core.sshCommand)
+      [[ $key == *" -i "* ]] && key=${${key##* -i }%% *} || key=
+    fi
+    profile=${VSCODE_PROFILE_BY_KEY[${key:t}]}
+  fi
+
+  if [[ -n $profile ]]; then
+    command code --profile "$profile" "$@"
+  else
+    command code "$@"
+  fi
+}
+
 # ═══════════════════════════════════════════════════ PROMPT & JUMP ═══
 # Last, and in this order: zoxide replaces `cd`, so anything sourced after it
 # would clobber that. oh-my-posh owns the prompt and should see the final state.
@@ -215,3 +258,5 @@ command -v oh-my-posh >/dev/null &&
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
 
+
+. "$HOME/.config/moon_cli/env.sh"
