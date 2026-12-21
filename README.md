@@ -219,6 +219,7 @@ If the first switch stops on "Unexpected files in /etc", rename each listed file
 | What | Where |
 |---|---|
 | Lix, `/etc/zsh*`, system `PATH`, macOS defaults, Touch ID sudo (also in tmux), firewall | `nix/darwin.nix` |
+| CLI tools and fonts from nixpkgs | `nix/packages.nix` |
 | Config links into `~` and `~/.config` (point at the working copy, so edits apply live) | `nix/home.nix` |
 | Tap trust, `mise install`, seeding `current-*` files, plugin managers | `scripts/bootstrap.sh` |
 
@@ -232,12 +233,20 @@ nix flake update --flake ~/.dotfiles && rebuild  # update Lix, nixpkgs, nix-darw
 
 ### Packages and toolchains
 
-Two files, split by who might pin a version:
+Three files:
 
 | File | Owns | Apply |
 |---|---|---|
-| `Brewfile` | shell and terminal tools, everyday CLIs, system libraries, apps, fonts | `rebuild` (nix-darwin runs `brew bundle`) |
+| `nix/packages.nix` | everyday CLIs, tmux, zellij, neovim, oh-my-posh, cloud/infra CLIs (aws, az, gcloud and its components, nats), media and OCR tools, all fonts | `rebuild` |
+| `Brewfile` | GUI apps, Apple dev tools (cocoapods, xcodegen, ...), fast-moving tools (mise, opencode, yt-dlp), tap-only formulae, and anything not in nixpkgs | `rebuild` (nix-darwin runs `brew bundle`) |
 | `.config/mise/config.toml` | node, python, java, go, bun, pnpm, uv, maven, and dev CLIs (terraform, sqlc, k6, biome, bazel, just, ...) | `mise install` |
+
+Put a new CLI tool in `nix/packages.nix` if nixpkgs has it, then delete it from the
+Brewfile, `rebuild`, and `brew uninstall` it. `brew` refuses when another formula
+depends on it (`fzf` and `ripgrep` stay for `memo` and `opencode`); leave those.
+In login shells `~/.zprofile` puts `/opt/homebrew/bin` first, so a tool installed
+both ways runs from Homebrew until the brew copy is gone. Nix's gcloud is read-only:
+add components to its `withExtraComponents` list instead of `gcloud components install`.
 
 A project overrides the mise versions with its own `mise.toml`, or the
 `.nvmrc` / `.python-version` / `.java-version` it already has. `mise use -g
@@ -455,6 +464,6 @@ fresh machine reproduces the same set. Commit it when `:Lazy update` changes it.
   that wipes every plugin while the generated `.zsh_plugins.zsh` still points at
   the deleted paths. `.zshrc` also rebuilds the bundle when the first `source`
   line in it no longer resolves, so a purge self-heals instead of erroring.
-- Assumes Apple Silicon Homebrew (`/opt/homebrew`) — referenced in `tmux.conf` and `kitty.conf`.
-- Needs a Nerd Font (JetBrainsMono Nerd Font).
+- Assumes Apple Silicon Homebrew (`/opt/homebrew`) — on the PATH in `nix/darwin.nix` and `tmux.conf`.
+- Needs a Nerd Font (JetBrainsMono Nerd Font); every font `set-font` uses comes from `fonts.packages` in `nix/packages.nix`.
 - `alacritty` / `helix` / `wezterm` / `spaceship` / `lvim` configs stay on disk but are gitignored.

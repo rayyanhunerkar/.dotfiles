@@ -14,13 +14,14 @@ Repo root must be `~/.dotfiles`. `flake.nix` defines `darwinConfigurations.<Loca
 |---|---|
 | `nix/darwin.nix` | Lix and `nix.conf`, `/etc/zsh*`, system `PATH`, macOS defaults, Touch ID sudo, firewall, and running `brew bundle` on the Brewfile |
 | `nix/home.nix` | every config link into `~` and `~/.config` |
-| `Brewfile` | shell/terminal tools, CLIs, system libraries, apps and fonts |
+| `nix/packages.nix` | CLI tools and fonts from nixpkgs: everyday CLIs, tmux, zellij, neovim, oh-my-posh, cloud/infra CLIs, media and OCR tools |
+| `Brewfile` | GUI apps, Apple dev tools, fast-moving tools (mise, opencode, yt-dlp), tap-only formulae, and anything nixpkgs lacks |
 | `.config/mise/config.toml` | language runtimes and any CLI a project might pin; never add those to the Brewfile |
 | `scripts/bootstrap.sh` | what Nix can't declare: trusting the Brewfile's taps, `mise install`, seeding `current-*` files, cloning antidote and tpm |
 
 home-manager links point at this working copy (`mkOutOfStoreSymlink`), not the read-only store, so edits apply live and runtime `current-*` files land inside the working tree. They are gitignored, and `.gitignore` must gain a line for any new one. A new `~/.config/<tool>` dir needs an entry in `configDirs` in `nix/home.nix`. `~/.config/git` and `~/.config/containers` are real directories with individual links inside, because git and podman write runtime files there.
 
-`/etc/zshenv` (nix-darwin) rebuilds `PATH` for every shell; `/opt/homebrew/bin` is in it through `environment.systemPath`. `/etc/zshrc` must not run compinit or set a prompt: `~/.zshrc` owns both.
+A new CLI tool goes in `nix/packages.nix` when nixpkgs has it; moving one from the Brewfile means deleting the Brewfile line too, or `rebuild` reinstalls it through `brew bundle`. `/etc/zshenv` (nix-darwin) rebuilds `PATH` for every shell; `/opt/homebrew/bin` is in it through `environment.systemPath`, after the Nix paths. `/etc/zshrc` must not run compinit or set a prompt: `~/.zshrc` owns both.
 
 ## Theme system
 
