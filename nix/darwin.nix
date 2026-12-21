@@ -47,7 +47,7 @@
     extraConfig = builtins.readFile ../Brewfile;
   };
 
-  # ── macOS settings (replaces scripts/defaults.sh) ─────────────────────
+  # ── macOS settings ────────────────────────────────────────────────────
   system.defaults = {
     NSGlobalDomain = {
       ApplePressAndHoldEnabled = false;
@@ -69,7 +69,7 @@
     };
   };
 
-  # ── replaces defaults.sh --system ─────────────────────────────────────
+  # ── security: Touch ID sudo, firewall ─────────────────────────────────
   security.pam.services.sudo_local = {
     touchIdAuth = true;
     reattach = true; # Touch ID inside tmux/zellij

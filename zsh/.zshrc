@@ -127,7 +127,7 @@ export YSU_HARDCORE=0 # nag, don't refuse to run the command
 # see that the clones were deleted out from under it.
 () {
   if ((! $+functions[antidote])); then
-    print -u2 "antidote missing, plugins not loaded: run ~/.dotfiles/install.sh"
+    print -u2 "antidote missing, plugins not loaded: run ~/.dotfiles/scripts/bootstrap.sh"
     return
   fi
   local rebuild=0

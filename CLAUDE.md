@@ -2,26 +2,29 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-macOS dotfiles for a themed terminal stack, deployed with GNU stow. `README.md` holds the user-facing reference: theme palettes, keybindings, nvim language table.
+macOS dotfiles for a themed terminal stack, deployed with nix-darwin and home-manager on Lix. `README.md` holds the user-facing reference: theme palettes, keybindings, nvim language table.
 
-There is no build or CI. Verify a change with `scripts/check.sh`: it parses shell, JSON, kitty and zellij config, confirms every theme has every file, and fails if generated files drifted from their sources. It writes nothing to the working tree. After running a generator, read `git diff` to confirm only the intended files changed.
+There is no build or CI. Verify a change with `scripts/check.sh`: it parses shell, JSON, kitty and zellij config, confirms every theme has every file, evaluates the nix-darwin config without building it, and fails if generated files drifted from their sources. It writes nothing to the working tree. After running a generator, read `git diff` to confirm only the intended files changed.
 
 ## Deployment
 
-Repo root must be `~/.dotfiles`. `./install.sh` runs `brew bundle`, restows, runs `mise install`, and seeds default `current-*` files; it is idempotent and never uninstalls.
+Repo root must be `~/.dotfiles`. `flake.nix` defines `darwinConfigurations.<LocalHostName>` (currently `Rayyans-MacBook-Pro-2`); `rebuild` (`sudo darwin-rebuild switch --flake ~/.dotfiles`) applies it and `rollback` undoes the last switch. Both change the live system: run them only when asked. Flakes only see files git tracks, so `git add` a new nix file before evaluating.
 
-Packages: `Brewfile` holds shell/terminal tools, CLIs, system libraries, apps and fonts. `.config/mise/config.toml` holds language runtimes and any CLI a project might pin; never add those to the Brewfile. `scripts/defaults.sh` changes live macOS settings: run it only when asked.
-
-| Stow package | Target |
+| File | Owns |
 |---|---|
-| `.config` | `~/.config` |
-| `zsh`, `git`, `containers` | `~` |
+| `nix/darwin.nix` | Lix and `nix.conf`, `/etc/zsh*`, system `PATH`, macOS defaults, Touch ID sudo, firewall, and running `brew bundle` on the Brewfile |
+| `nix/home.nix` | every config link into `~` and `~/.config` |
+| `Brewfile` | shell/terminal tools, CLIs, system libraries, apps and fonts |
+| `.config/mise/config.toml` | language runtimes and any CLI a project might pin; never add those to the Brewfile |
+| `scripts/bootstrap.sh` | what Nix can't declare: trusting the Brewfile's taps, `mise install`, seeding `current-*` files, cloning antidote and tpm |
 
-Stow folds most of `~/.config/<tool>` into a symlink to this repo, so runtime `current-*` files land inside the working tree. They are gitignored, and `.gitignore` must gain a line for any new one. `~/.config/git` and `~/.config/containers` are real directories with individual links inside.
+home-manager links point at this working copy (`mkOutOfStoreSymlink`), not the read-only store, so edits apply live and runtime `current-*` files land inside the working tree. They are gitignored, and `.gitignore` must gain a line for any new one. A new `~/.config/<tool>` dir needs an entry in `configDirs` in `nix/home.nix`. `~/.config/git` and `~/.config/containers` are real directories with individual links inside, because git and podman write runtime files there.
+
+`/etc/zshenv` (nix-darwin) rebuilds `PATH` for every shell; `/opt/homebrew/bin` is in it through `environment.systemPath`. `/etc/zshrc` must not run compinit or set a prompt: `~/.zshrc` owns both.
 
 ## Theme system
 
-A theme is one basename across per-tool `themes/` dirs. `scripts/set-theme.sh` copies each to its `current-*` destination, then hands oh-my-posh to `set-prompt.sh` so a chosen shape survives the switch. A theme's existence is defined by its kitty file; other missing files are skipped with a warning. That copy table is the only list of theme files: `install.sh` and `check.sh` both use it through `set-theme.sh --seed`, which fills in missing files without reloading anything.
+A theme is one basename across per-tool `themes/` dirs. `scripts/set-theme.sh` copies each to its `current-*` destination, then hands oh-my-posh to `set-prompt.sh` so a chosen shape survives the switch. A theme's existence is defined by its kitty file; other missing files are skipped with a warning. That copy table is the only list of theme files: `bootstrap.sh` and `check.sh` both use it through `set-theme.sh --seed`, which fills in missing files without reloading anything.
 
 Generated files are tracked, so change the source and regenerate:
 

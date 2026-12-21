@@ -14,7 +14,7 @@ with one command.
 | git | `git/.gitconfig`, `git/.gitconfig-work` | personal by default; work identity applies under `~/Workspace/Morfius/` |
 | nvim | `.config/nvim/` | AstroNvim v6 template; `lazy-lock.json` is tracked so plugin versions pin |
 | Zed | `.config/zed/` | `settings.json` selects the theme named `Dotfiles`; `themes/` and `prompts/` are runtime state, gitignored |
-| podman | `containers/.config/containers/` | `containers.conf`, stowed into `~` |
+| podman | `containers/.config/containers/` | `containers.conf`, linked into `~/.config/containers/` |
 
 ## Themes
 
@@ -24,7 +24,7 @@ set-theme <name>    # tab-completes
 
 Switches **eleven** tools at once — kitty, tmux, zellij, oh-my-posh, fastfetch, nvim,
 Zed, git, fzf, bat and eza. Each theme's files are copied to a gitignored `current-*`
-destination (seeded from `dive-to-the-heart` by `install.sh`), then kitty, zellij,
+destination (seeded from `dive-to-the-heart` by `scripts/bootstrap.sh`), then kitty, zellij,
 Zed and tmux live-reload. Run `zeload` after — the prompt and the env-var tools are per-session.
 
 `set-theme` leaves the font alone. To switch both at once:
@@ -194,13 +194,40 @@ sun  #ffd166   red  #ff5c7a   mint #5dfdbb   uv #a77bff
 
 ## Install
 
-Managed with [GNU stow](https://www.gnu.org/software/stow/). Repo root is `~/.dotfiles`;
-the `.config` package folds into `~/.config`.
+Managed with [nix-darwin](https://github.com/nix-darwin/nix-darwin) and
+[home-manager](https://github.com/nix-community/home-manager) on
+[Lix](https://lix.systems). Repo root must be `~/.dotfiles`. `flake.nix` names the
+machine by its `LocalHostName` (`scutil --get LocalHostName`); add a
+`darwinConfigurations` entry for a new Mac.
+
+On a new Mac, in order:
 
 ```sh
-git clone <repo> ~/.dotfiles
-~/.dotfiles/install.sh          # brew bundle, stow, mise install, seed current-* files, clone tpm
-~/.dotfiles/scripts/defaults.sh # optional: macOS defaults; --system adds Touch ID sudo, firewall, lock
+curl -sSf -L https://install.lix.systems/lix | sh -s -- install   # 1. Lix (then open a new terminal)
+# 2. Homebrew from https://brew.sh
+git clone <repo> ~/.dotfiles                                         # 3. this repo
+~/.dotfiles/scripts/bootstrap.sh --taps                              # 4. trust the Brewfile's taps
+sudo nix --extra-experimental-features 'nix-command flakes' \
+  run 'nix-darwin/master#darwin-rebuild' -- switch --flake ~/.dotfiles   # 5. first switch
+~/.dotfiles/scripts/bootstrap.sh                                     # 6. mise, current-* files, antidote, tpm
+```
+
+If the first switch stops on "Unexpected files in /etc", rename each listed file to
+`<name>.before-nix-darwin` and run it again. Then open tmux and press `<prefix> + I`
+(prefix is `C-s`) to install plugins.
+
+| What | Where |
+|---|---|
+| Lix, `/etc/zsh*`, system `PATH`, macOS defaults, Touch ID sudo (also in tmux), firewall | `nix/darwin.nix` |
+| Config links into `~` and `~/.config` (point at the working copy, so edits apply live) | `nix/home.nix` |
+| Tap trust, `mise install`, seeding `current-*` files, plugin managers | `scripts/bootstrap.sh` |
+
+Day to day:
+
+```sh
+rebuild                                          # apply nix/ or Brewfile changes
+rollback                                         # undo the last switch
+nix flake update --flake ~/.dotfiles && rebuild  # update Lix, nixpkgs, nix-darwin, home-manager; commit flake.lock
 ```
 
 ### Packages and toolchains
@@ -209,33 +236,19 @@ Two files, split by who might pin a version:
 
 | File | Owns | Apply |
 |---|---|---|
-| `Brewfile` | shell and terminal tools, everyday CLIs, system libraries, apps, fonts | `brew bundle --file ~/.dotfiles/Brewfile` |
+| `Brewfile` | shell and terminal tools, everyday CLIs, system libraries, apps, fonts | `rebuild` (nix-darwin runs `brew bundle`) |
 | `.config/mise/config.toml` | node, python, java, go, bun, pnpm, uv, maven, and dev CLIs (terraform, sqlc, k6, biome, bazel, just, ...) | `mise install` |
 
 A project overrides the mise versions with its own `mise.toml`, or the
 `.nvmrc` / `.python-version` / `.java-version` it already has. `mise use -g
 node@24` edits the tracked config. `brew bundle cleanup --file ~/.dotfiles/Brewfile`
 lists anything installed but not declared; add `--force` to remove it.
-
-Or by hand:
-
-```sh
-mkdir -p ~/.config/containers   # keeps podman's runtime state out of the repo
-cd ~/.dotfiles && stow -t ~/.config .config && stow -t ~ zsh git containers
-```
-
-Then open tmux and press `<prefix> + I` (prefix is `C-s`) to install plugins.
-
-Add to `~/.zshrc`:
-
-```sh
-eval "$(oh-my-posh init zsh --config $HOME/.config/oh-my-posh/current.omp.json)"
-```
+`rebuild` never removes Homebrew packages (`cleanup = "none"` in `nix/darwin.nix`).
 
 ## Fonts
 
 kitty's font is swappable — `.config/kitty/current-font.conf` is gitignored
-(machine-local), included by `kitty.conf`, seeded from `jetbrains-mono` by `install.sh`.
+(machine-local), included by `kitty.conf`, seeded from `jetbrains-mono` by `scripts/bootstrap.sh`.
 
 ```sh
 set-font <name>    # tab-completes
@@ -359,7 +372,7 @@ scripts/gen-nvim-themes.py && set-theme <name>
 ```
 
 `astroui.lua` falls back to `astrodark` when `colors/dotfiles.lua` is absent, so
-a fresh checkout still opens with a working colorscheme before `install.sh` runs.
+a fresh checkout still opens with a working colorscheme before `bootstrap.sh` runs.
 
 ### Language support
 

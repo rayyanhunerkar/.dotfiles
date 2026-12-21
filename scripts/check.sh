@@ -17,7 +17,7 @@ fail() {
 }
 
 echo "syntax: shell"
-for f in install.sh scripts/*.sh .config/tmux/scripts/*.sh; do
+for f in scripts/*.sh .config/tmux/scripts/*.sh; do
   bash -n "$f" || fail "bash -n $f"
 done
 for f in zsh/.zshrc .config/zsh/themes/*.zsh; do
@@ -90,6 +90,20 @@ for f in .config/kitty/themes/*.conf; do
   font="$(scripts/set-look.sh --font-for "$name")"
   [ -f ".config/kitty/fonts/$font.conf" ] || fail "$name: no paired font in set-look.sh"
 done
+
+# Evaluates the whole nix-darwin + home-manager config (every option name,
+# package and link) without building or switching. Flakes only see files git
+# tracks, so `git add` a new nix file before this can see it.
+if command -v nix >/dev/null; then
+  echo "nix: darwin config evaluates"
+  host="$(scutil --get LocalHostName)"
+  if ! nix --extra-experimental-features 'nix-command flakes' eval --no-write-lock-file --raw \
+    "$ROOT#darwinConfigurations.$host.config.system.build.toplevel.drvPath" >/dev/null 2>"$TMP/nix.err"; then
+    fail "nix eval ($host): $(grep -m1 'error:' "$TMP/nix.err" || tail -1 "$TMP/nix.err")"
+  fi
+else
+  echo "nix: not installed, skipped"
+fi
 
 echo "generators: no drift"
 GEN="$TMP/repo"

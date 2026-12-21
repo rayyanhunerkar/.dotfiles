@@ -1,6 +1,7 @@
 # Machine-level packages. Language runtimes and project-pinned dev CLIs live in
 # .config/mise/config.toml instead — don't add node/python/go/java/terraform here.
 #
+#   rebuild                                            # nix-darwin runs brew bundle on this file
 #   brew bundle --file ~/.dotfiles/Brewfile            # install what's missing
 #   brew bundle cleanup --file ~/.dotfiles/Brewfile    # list what isn't declared
 #   brew bundle cleanup --file ~/.dotfiles/Brewfile --force   # ...and remove it
@@ -25,7 +26,6 @@ brew "jandedobbeleer/oh-my-posh/oh-my-posh"
 brew "tmux"
 brew "zellij"
 brew "neovim"
-brew "stow"
 brew "mise"
 brew "direnv"
 brew "fzf"
@@ -49,7 +49,6 @@ brew "lazygit"
 brew "dive"
 brew "mole"
 brew "luarocks" # nvim plugins build with it
-brew "pam-reattach" # Touch ID sudo inside tmux; wired by scripts/defaults.sh --system
 brew "anomalyco/tap/opencode"
 brew "antoniorodr/memo/memo"         # Apple Notes CLI
 brew "steipete/tap/imsg"             # iMessage CLI

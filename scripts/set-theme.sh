@@ -4,7 +4,7 @@
 # themes/ dirs and recolor on their own.
 # Usage: set-theme.sh <name>   — run with no args to list what's available.
 #        set-theme.sh --seed <name>   — fill in only missing files, no live reload
-#                                       (install.sh uses this, so the table below
+#                                       (bootstrap.sh uses this, so the table below
 #                                       is the one list of theme files).
 set -euo pipefail
 
