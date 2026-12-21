@@ -4,8 +4,6 @@
 -- the official VS Code extension, and the `claude` CLI connects back to it. Pure
 -- Lua — no Node or Python bridge. snacks.nvim (already shipped by AstroNvim)
 -- provides the terminal.
---
--- Inline tab completion is Copilot's job, not Claude's — see copilot.lua.
 
 ---@type LazySpec
 return {

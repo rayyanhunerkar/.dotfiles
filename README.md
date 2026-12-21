@@ -399,14 +399,11 @@ Notes on choices that aren't obvious:
 | Plugin | Role |
 |---|---|
 | `coder/claudecode.nvim` | Claude Code in nvim — agentic edits, refactors, review |
-| `zbirenbaum/copilot.lua` | inline ghost-text completion |
 
-Claude does the agentic work; Copilot does inline completion. That split is
-deliberate — Copilot is fill-in-the-middle trained, answers in ~200ms on a flat
-fee, whereas driving completion from a chat model costs per keystroke and lands
-around a second. (`minuet-ai.nvim` can put Claude on inline completion if you
-ever want it; it needs an `ANTHROPIC_API_KEY`, billed separately from a Claude
-Code subscription.)
+There is no AI inline completion; blink.cmp covers LSP, snippet and buffer
+completion. (`minuet-ai.nvim` can put Claude on inline completion if you ever
+want it; it needs an `ANTHROPIC_API_KEY`, billed separately from a Claude Code
+subscription.)
 
 claudecode.nvim runs a WebSocket server speaking the same MCP protocol as the
 official VS Code extension, and the `claude` CLI connects back to it. Pure Lua,
@@ -425,13 +422,7 @@ no Node or Python bridge.
 | `<leader>ky` / `<leader>kn` | accept / deny a proposed diff |
 | `<leader>k?` | connection status |
 
-**Copilot** — ghost text appears as you type. `<Tab>` resolves in order:
-completion menu → Copilot suggestion → snippet jump → literal tab, so it never
-shadows blink.cmp's menu navigation. `<M-w>` accepts a word, `<M-l>` a line,
-`<M-]>` / `<M-[>` cycle, `<M-e>` dismisses. Disabled in commit-message and
-dotenv buffers so their contents are never sent.
-
-`lazy-lock.json` is tracked on purpose — it pins all 45 plugin versions, so a
+`lazy-lock.json` is tracked on purpose — it pins every plugin's version, so a
 fresh machine reproduces the same set. Commit it when `:Lazy update` changes it.
 
 ## Notes
