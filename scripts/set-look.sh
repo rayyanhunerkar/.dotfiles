@@ -13,7 +13,7 @@ font_for() {
     dive-to-the-heart | castle-oblivion) echo victor-mono ;;
     destiny-islands | frutiger-aero) echo recursive-casual ;;
     hallownest | crystal-peak) echo recursive-linear ;;
-    erdtree | castlevania | black-gold) echo blex-mono ;;
+    erdtree | castlevania | black-gold | fullmetal-alchemist) echo blex-mono ;;
     twilight-town | greenpath) echo fantasque-sans-mono ;;
     y2k-vaporwave) echo departure-mono ;;
     *) return 1 ;;

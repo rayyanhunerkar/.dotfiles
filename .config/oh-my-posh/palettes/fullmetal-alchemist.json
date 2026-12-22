@@ -1,0 +1,12 @@
+{
+  "bg": "#130e0c",
+  "fg": "#ece2d0",
+  "dim": "#7f7468",
+  "line": "#3b2e28",
+  "accent": "#c8323a",
+  "alt": "#9fb0bd",
+  "warn": "#e0a93f",
+  "bad": "#ff4d6d",
+  "good": "#8fae6a",
+  "extra": "#6fc3df"
+}

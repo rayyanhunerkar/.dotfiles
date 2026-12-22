@@ -1,0 +1,42 @@
+# fullmetal-alchemist — git colors. Copied to ~/.config/git/current-theme.gitconfig
+# by `set-theme`; included from ~/.gitconfig.
+[color]
+	ui = auto
+
+[color "diff"]
+	meta = "#7f7468"
+	frag = "#c8323a"
+	func = "#9fb0bd"
+	old = "#ff4d6d"
+	new = "#8fae6a"
+	commit = "#e0a93f"
+	whitespace = "reverse #ff4d6d"
+
+[color "diff-highlight"]
+	oldNormal = "#ff4d6d"
+	oldHighlight = "#ff4d6d reverse"
+	newNormal = "#8fae6a"
+	newHighlight = "#8fae6a reverse"
+
+[color "status"]
+	header = "#7f7468"
+	added = "#8fae6a"
+	changed = "#e0a93f"
+	untracked = "#ff4d6d"
+	branch = "#c8323a bold"
+	nobranch = "#ff4d6d"
+	localBranch = "#c8323a"
+	remoteBranch = "#6fc3df"
+
+[color "branch"]
+	current = "#c8323a bold"
+	local = "#ece2d0"
+	remote = "#6fc3df"
+	upstream = "#9fb0bd"
+
+[color "decorate"]
+	branch = "#c8323a bold"
+	remoteBranch = "#6fc3df"
+	tag = "#e0a93f"
+	stash = "#9fb0bd"
+	HEAD = "#c8323a"

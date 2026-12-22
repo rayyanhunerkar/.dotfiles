@@ -1,0 +1,126 @@
+// fullmetal-alchemist — zellij colors. Copied to ~/.config/zellij/themes/dotfiles.kdl
+// by `set-theme`, and zellij reloads that directory on its own.
+// Always named `dotfiles`, the name config.kdl selects.
+themes {
+    dotfiles {
+        text_unselected {
+            base "#ece2d0"
+            background "#130e0c"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#8fae6a"
+            emphasis_3 "#6fc3df"
+        }
+        text_selected {
+            base "#ece2d0"
+            background "#3b2e28"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#8fae6a"
+            emphasis_3 "#6fc3df"
+        }
+        ribbon_unselected {
+            base "#ece2d0"
+            background "#3b2e28"
+            emphasis_0 "#ff4d6d"
+            emphasis_1 "#e0a93f"
+            emphasis_2 "#6fc3df"
+            emphasis_3 "#9fb0bd"
+        }
+        ribbon_selected {
+            base "#130e0c"
+            background "#c8323a"
+            emphasis_0 "#ff4d6d"
+            emphasis_1 "#e0a93f"
+            emphasis_2 "#6fc3df"
+            emphasis_3 "#9fb0bd"
+        }
+        table_title {
+            base "#c8323a"
+            background "#130e0c"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#8fae6a"
+            emphasis_3 "#6fc3df"
+        }
+        table_cell_unselected {
+            base "#ece2d0"
+            background "#130e0c"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#8fae6a"
+            emphasis_3 "#6fc3df"
+        }
+        table_cell_selected {
+            base "#ece2d0"
+            background "#3b2e28"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#8fae6a"
+            emphasis_3 "#6fc3df"
+        }
+        list_unselected {
+            base "#ece2d0"
+            background "#130e0c"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#8fae6a"
+            emphasis_3 "#6fc3df"
+        }
+        list_selected {
+            base "#ece2d0"
+            background "#3b2e28"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#8fae6a"
+            emphasis_3 "#6fc3df"
+        }
+        frame_unselected {
+            base "#3b2e28"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#9fb0bd"
+            emphasis_2 "#6fc3df"
+            emphasis_3 "#8fae6a"
+        }
+        frame_selected {
+            base "#c8323a"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#9fb0bd"
+            emphasis_2 "#6fc3df"
+            emphasis_3 "#8fae6a"
+        }
+        frame_highlight {
+            base "#e0a93f"
+            emphasis_0 "#6fc3df"
+            emphasis_1 "#c8323a"
+            emphasis_2 "#e0a93f"
+            emphasis_3 "#ff4d6d"
+        }
+        exit_code_success {
+            base "#8fae6a"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#9fb0bd"
+            emphasis_2 "#6fc3df"
+            emphasis_3 "#8fae6a"
+        }
+        exit_code_error {
+            base "#ff4d6d"
+            emphasis_0 "#e0a93f"
+            emphasis_1 "#9fb0bd"
+            emphasis_2 "#6fc3df"
+            emphasis_3 "#8fae6a"
+        }
+        multiplayer_user_colors {
+            player_1 "#c8323a"
+            player_2 "#9fb0bd"
+            player_3 "#6fc3df"
+            player_4 "#e0a93f"
+            player_5 "#8fae6a"
+            player_6 "#ff4d6d"
+            player_7 "#c8323a"
+            player_8 "#9fb0bd"
+            player_9 "#6fc3df"
+            player_10 "#e0a93f"
+        }
+    }
+}
