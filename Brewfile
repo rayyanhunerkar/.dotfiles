@@ -46,7 +46,6 @@ brew "libimobiledevice"
 cask "kitty"
 cask "iina"
 cask "libreoffice"
-cask "maccy"
 cask "obs"
 cask "obsidian"
 brew "nicotine-plus" # GTK app, a formula not a cask
