@@ -12,7 +12,10 @@
   nix.enable = true;
   nix.package = pkgs.lixPackageSets.stable.lix;
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     trusted-users = [ "@admin" ];
     warn-dirty = false; # quiet "Git tree is dirty" on every rebuild
   };
@@ -36,7 +39,10 @@
   # /etc/zshenv rebuilds PATH from scratch for every shell, so Homebrew must be
   # in it. Otherwise only login shells get it (via ~/.zprofile), and a non-login
   # zsh (`exec zsh`, some tmux panes) loses oh-my-posh, eza, zoxide and the prompt.
-  environment.systemPath = [ "/opt/homebrew/bin" "/opt/homebrew/sbin" ];
+  environment.systemPath = [
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
+  ];
 
   # ── Homebrew (Brewfile stays the package list) ────────────────────────
   homebrew = {

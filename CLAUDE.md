@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 macOS dotfiles for a themed terminal stack, deployed with nix-darwin and home-manager on Lix. `README.md` holds the user-facing reference: theme palettes, keybindings, nvim language table.
 
-There is no build or CI. Verify a change with `scripts/check.sh`: it parses shell, JSON, kitty and zellij config, confirms every theme has every file, evaluates the nix-darwin config without building it, and fails if generated files drifted from their sources. It writes nothing to the working tree. After running a generator, read `git diff` to confirm only the intended files changed.
+There is no build or CI. Verify a change with `scripts/check.sh`: it parses shell, JSON, kitty and zellij config, confirms every theme has every file, evaluates the nix-darwin config without building it, checks Nix files with nixfmt, statix (`statix.toml`) and deadnix, and fails if generated files drifted from their sources. Format Nix with `nixfmt flake.nix nix/*.nix`. It writes nothing to the working tree. After running a generator, read `git diff` to confirm only the intended files changed.
 
 ## Deployment
 

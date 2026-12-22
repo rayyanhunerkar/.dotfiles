@@ -1,0 +1,4 @@
+# statix lint config (read by `statix check`, run from scripts/check.sh).
+# repeated_keys wants `nix.enable`/`nix.package`/... folded into one
+# `nix = { ... }` block; the dotted style here is deliberate, one setting per line.
+disabled = ["repeated_keys"]

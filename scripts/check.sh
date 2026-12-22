@@ -105,6 +105,22 @@ else
   echo "nix: not installed, skipped"
 fi
 
+# Nix style and lint (tools from nix/packages.nix). nixfmt --check only reads;
+# fix with `nixfmt flake.nix nix/*.nix`. statix reads statix.toml.
+NIXFILES=(flake.nix nix/*.nix)
+if command -v nixfmt >/dev/null; then
+  echo "nix: nixfmt"
+  nixfmt --check "${NIXFILES[@]}" >/dev/null 2>&1 || fail "nixfmt: run \`nixfmt ${NIXFILES[*]}\`"
+fi
+if command -v statix >/dev/null; then
+  echo "nix: statix"
+  statix check "$ROOT" >/dev/null 2>&1 || fail "statix: run \`statix check\` for details"
+fi
+if command -v deadnix >/dev/null; then
+  echo "nix: deadnix"
+  deadnix --fail "${NIXFILES[@]}" >/dev/null 2>&1 || fail "deadnix: unused bindings, run \`deadnix\` for details"
+fi
+
 echo "generators: no drift"
 GEN="$TMP/repo"
 GENERATED=(
