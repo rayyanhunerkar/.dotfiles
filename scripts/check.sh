@@ -20,7 +20,7 @@ echo "syntax: shell"
 for f in scripts/*.sh .config/tmux/scripts/*.sh; do
   bash -n "$f" || fail "bash -n $f"
 done
-for f in zsh/.zshrc .config/zsh/themes/*.zsh; do
+for f in zsh/.zshenv zsh/.zprofile zsh/.zshrc .config/zsh/themes/*.zsh; do
   zsh -n "$f" || fail "zsh -n $f"
 done
 

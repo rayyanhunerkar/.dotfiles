@@ -29,6 +29,8 @@ in
     };
 
   home.file = {
+    ".zshenv".source = link "zsh/.zshenv";
+    ".zprofile".source = link "zsh/.zprofile";
     ".zshrc".source = link "zsh/.zshrc";
     ".zsh_plugins.txt".source = link "zsh/.zsh_plugins.txt";
     ".gitconfig".source = link "git/.gitconfig";

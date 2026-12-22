@@ -37,8 +37,8 @@
   };
 
   # /etc/zshenv rebuilds PATH from scratch for every shell, so Homebrew must be
-  # in it. Otherwise only login shells get it (via ~/.zprofile), and a non-login
-  # zsh (`exec zsh`, some tmux panes) loses oh-my-posh, eza, zoxide and the prompt.
+  # in it: ~/.zprofile sets brew's other variables but leaves PATH alone. This
+  # lands after the Nix dirs, so Nix's copy wins when a tool is in both.
   environment.systemPath = [
     "/opt/homebrew/bin"
     "/opt/homebrew/sbin"

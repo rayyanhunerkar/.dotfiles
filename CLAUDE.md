@@ -21,7 +21,7 @@ Repo root must be `~/.dotfiles`. `flake.nix` defines `darwinConfigurations.<Loca
 
 home-manager links point at this working copy (`mkOutOfStoreSymlink`), not the read-only store, so edits apply live and runtime `current-*` files land inside the working tree. They are gitignored, and `.gitignore` must gain a line for any new one. A new `~/.config/<tool>` dir needs an entry in `configDirs` in `nix/home.nix`. `~/.config/git` and `~/.config/containers` are real directories with individual links inside, because git and podman write runtime files there.
 
-A new CLI tool goes in `nix/packages.nix` when nixpkgs has it; moving one from the Brewfile means deleting the Brewfile line too, or `rebuild` reinstalls it through `brew bundle`. `/etc/zshenv` (nix-darwin) rebuilds `PATH` for every shell; `/opt/homebrew/bin` is in it through `environment.systemPath`, after the Nix paths. `/etc/zshrc` must not run compinit or set a prompt: `~/.zshrc` owns both.
+A new CLI tool goes in `nix/packages.nix` when nixpkgs has it; moving one from the Brewfile means deleting the Brewfile line too, or `rebuild` reinstalls it through `brew bundle`. `/etc/zshenv` (nix-darwin) rebuilds `PATH` for every shell; `/opt/homebrew/bin` is in it through `environment.systemPath`, after the Nix paths. `zsh/.zshenv` adds user dirs (`~/.cargo/bin` last, so it never shadows Nix) and `zsh/.zprofile` loads `brew shellenv` without its PATH change; keep Nix ahead of Homebrew. `/etc/zshrc` must not run compinit or set a prompt: `~/.zshrc` owns both.
 
 ## Theme system
 

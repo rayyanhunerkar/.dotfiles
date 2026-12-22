@@ -25,6 +25,7 @@ brew "mise"
 # ── everyday CLI ──────────────────────────────────────────────────────────
 brew "grep"
 brew "git"
+brew "gnupg" # nixpkgs has the older 2.4 series
 brew "mole"
 brew "luarocks" # nvim plugins build with it
 brew "anomalyco/tap/opencode"
