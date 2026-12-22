@@ -246,7 +246,7 @@ Three files:
 | File | Owns | Apply |
 |---|---|---|
 | `nix/packages.nix` | everyday CLIs, tmux, zellij, neovim, oh-my-posh, cloud/infra CLIs (aws, az, gcloud and its components, nats), media and OCR tools, all fonts | `rebuild` |
-| `Brewfile` | GUI apps, Apple dev tools (cocoapods, xcodegen, ...), fast-moving tools (mise, opencode, yt-dlp), tap-only formulae, and anything not in nixpkgs | `rebuild` (nix-darwin runs `brew bundle`) |
+| `Brewfile` | GUI apps, Apple dev tools (cocoapods, xcodegen, ...), fast-moving tools (opencode, yt-dlp), tap-only formulae, and anything not in nixpkgs | `rebuild` (nix-darwin runs `brew bundle`) |
 | `.config/mise/config.toml` | node, python, java, go, bun, pnpm, uv, maven, and dev CLIs (terraform, sqlc, k6, biome, bazel, just, ...) | `mise install` |
 
 Put a new CLI tool in `nix/packages.nix` if nixpkgs has it, then delete it from the

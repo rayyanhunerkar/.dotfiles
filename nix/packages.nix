@@ -21,6 +21,7 @@
     zoxide
     direnv
     fzf
+    mise # runtimes and pinned dev CLIs; versions in .config/mise/config.toml
 
     # cloud and infra
     awscli2

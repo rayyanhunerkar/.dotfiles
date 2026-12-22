@@ -15,7 +15,7 @@ Repo root must be `~/.dotfiles`. `flake.nix` defines `darwinConfigurations.<Loca
 | `nix/darwin.nix` | Lix and `nix.conf`, `/etc/zsh*`, system `PATH`, macOS defaults, Touch ID sudo, firewall, and running `brew bundle` on the Brewfile |
 | `nix/home.nix` | every config link into `~` and `~/.config` |
 | `nix/packages.nix` | CLI tools and fonts from nixpkgs: everyday CLIs, tmux, zellij, neovim, oh-my-posh, cloud/infra CLIs, media and OCR tools |
-| `Brewfile` | GUI apps, Apple dev tools, fast-moving tools (mise, opencode, yt-dlp), tap-only formulae, and anything nixpkgs lacks |
+| `Brewfile` | GUI apps, Apple dev tools, fast-moving tools (opencode, yt-dlp), tap-only formulae, and anything nixpkgs lacks |
 | `.config/mise/config.toml` | language runtimes and any CLI a project might pin; never add those to the Brewfile |
 | `scripts/bootstrap.sh` | what Nix can't declare: trusting the Brewfile's taps, `mise install`, seeding `current-*` files, cloning antidote and tpm |
 

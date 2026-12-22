@@ -19,9 +19,6 @@ tap "bagonyi/formulae"
 tap "steipete/tap"
 tap "yakitrak/yakitrak"
 
-# ── shell and terminal ────────────────────────────────────────────────────
-brew "mise"
-
 # ── everyday CLI ──────────────────────────────────────────────────────────
 brew "grep"
 brew "git"
