@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798661941,
-        "narHash": "sha256-Vc74D18PfJNOePBf4s2sX22urAtaTvmv2mLtEv0j5+k=",
+        "lastModified": 1798664124,
+        "narHash": "sha256-Bj983gTeI70R9OX28uvP0EumxueTSHZHuRALvcPJlzY=",
         "ref": "refs/heads/main",
-        "rev": "5322398de671d35dfcdd9fafa3bbea3a02b5179c",
-        "revCount": 123,
+        "rev": "b6097c26d75c3738dd3d3cc4a6628c137011910c",
+        "revCount": 126,
         "type": "git",
         "url": "ssh://git@github.com-rayyanhunerkar/rayyanhunerkar/rakplayer"
       },
