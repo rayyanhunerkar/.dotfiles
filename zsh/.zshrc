@@ -33,9 +33,10 @@ path=("$BUN_INSTALL/bin" $path)
 # every shell built .zcompdump twice and each build overwrote the other (~150ms).
 [[ -s "$BUN_INSTALL/_bun" ]] && fpath=("$BUN_INSTALL" $fpath)
 
-# pnpm — likewise, the global bin dir for `pnpm add -g`.
+# pnpm — likewise, the global bin dir for `pnpm add -g`: $PNPM_HOME/bin, not
+# $PNPM_HOME itself as in older pnpm.
 export PNPM_HOME="$HOME/Library/pnpm"
-path=("$PNPM_HOME" $path)
+path=("$PNPM_HOME/bin" $path)
 
 # go — GOPATH/bin holds anything `go install`ed (dlv, staticcheck, sqlc, swag,
 # gopls ...). Hardcoded rather than `$(go env GOPATH)` to avoid a subprocess on

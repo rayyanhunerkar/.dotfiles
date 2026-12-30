@@ -15,6 +15,7 @@ bun = "latest"
 pnpm = "latest"
 uv = "latest"
 maven = "3.9"
+zig = "latest"
 
 # dev CLIs that projects may want to pin
 terraform = "latest"
